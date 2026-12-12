@@ -313,8 +313,8 @@ def test_interface_avisa_quando_a_cota_acaba(monkeypatch):
 
     monkeypatch.setattr(assistente, "perguntar", sem_cota)
     at = _app()
-    at.session_state["pergunta_pendente"] = "Quem dirigiu Bacurau?"
     at.run()
+    at.chat_input[0].set_value("Quem dirigiu Bacurau?").run()
     assert not at.exception
     assert any("cota diária" in w.value for w in at.warning)
 
@@ -330,7 +330,21 @@ def test_interface_mostra_resposta_e_andamento(monkeypatch):
 
     monkeypatch.setattr(assistente, "perguntar", perguntar)
     at = _app()
-    at.session_state["pergunta_pendente"] = "Quem dirigiu Bacurau?"
     at.run()
+    at.chat_input[0].set_value("Quem dirigiu Bacurau?").run()
     assert not at.exception
     assert any("Kleber Mendonça Filho" in m.value for m in at.markdown)
+
+
+def test_sugestao_vai_para_a_caixa_sem_enviar(monkeypatch):
+    _grafo_conectado(monkeypatch)
+    chamadas = []
+    monkeypatch.setattr(assistente, "perguntar", lambda *a, **k: chamadas.append(a))
+    at = _app()
+    at.run()
+    cartao = next(b for b in at.button if b.key and b.key.startswith("sugestao_"))
+    cartao.click().run()
+    assert not at.exception
+    assert not chamadas  # não perguntou ao Gemini: falta a pessoa enviar
+    assert cartao.label.endswith(at.chat_input[0].value)  # a pergunta está escrita na caixa do chat
+    assert any("O que vamos" in m.value for m in at.markdown)  # continua na tela inicial

@@ -237,7 +237,8 @@ with st.sidebar:
 
 # --------------------------------------------------------------------------- página: conversar
 def escolher_sugestao(pergunta):
-    st.session_state.pergunta_pendente = pergunta
+    # Só escreve a pergunta na caixa do chat: a pessoa pode editar antes de enviar
+    st.session_state.pergunta_sugerida = pergunta
 
 
 def tela_inicial():
@@ -344,8 +345,11 @@ def responder(pergunta):
 def pagina_conversar():
     st.session_state.setdefault("conversa", [])
     conversa = st.session_state.conversa
-    digitada = st.chat_input("Pergunte sobre filmes, diretores, atores... ou peça uma recomendação")
-    pergunta = digitada or st.session_state.pop("pergunta_pendente", None)
+    sugerida = st.session_state.pop("pergunta_sugerida", None)
+    if sugerida:  # vinda de um cartão ou da página Explorar: entra na caixa, sem enviar
+        st.session_state.entrada_chat = sugerida
+    pergunta = st.chat_input("Pergunte sobre filmes, diretores, atores... ou peça uma recomendação",
+                             key="entrada_chat")
     if not conversa and not pergunta:
         tela_inicial()
         return
@@ -361,7 +365,7 @@ def ver_ficha(nome):
 
 
 def conversar_sobre(titulo):
-    st.session_state.pergunta_pendente = f"Gostei de {titulo}. O que mais devo ver, e por quê?"
+    st.session_state.pergunta_sugerida = f"Gostei de {titulo}. O que mais devo ver, e por quê?"
 
 
 def secao(titulo, itens):
@@ -403,7 +407,8 @@ def ficha_filme(fid):
         secao("Continuação de", dados.get("continuacao_de"))
         secao("Continuado por", dados.get("continuado_por"))
         st.button("Pedir recomendações ao Cinéfilo", icon=":material/chat:", on_click=conversar_sobre,
-                  args=(f["titulo"],), help="Abre a conversa com esta pergunta (usa o Gemini).")
+                  args=(f["titulo"],), help="Leva uma pergunta sobre este filme para a caixa do chat, "
+                       "para você editar ou enviar.")
     with col_grafo:
         desenhar_grafo(resultado["evidencias"], altura=520)
 
@@ -622,7 +627,7 @@ navegacao = st.navigation([
     st.Page(pagina_como_funciona, title="Como funciona", icon=":material/schema:", url_path="como-funciona"),
 ], position="top")
 
-# "Pedir recomendações ao Cinéfilo" (na página Explorar) leva a pergunta para a conversa
-if st.session_state.get("pergunta_pendente") and navegacao is not PAGINA_CONVERSAR:
+# "Pedir recomendações ao Cinéfilo" (na página Explorar) leva a pergunta para a caixa do chat
+if st.session_state.get("pergunta_sugerida") and navegacao is not PAGINA_CONVERSAR:
     st.switch_page(PAGINA_CONVERSAR)
 navegacao.run()
