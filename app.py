@@ -23,8 +23,8 @@ import ferramentas  # noqa: E402
 import grafo  # noqa: E402
 import visualizacao  # noqa: E402
 
-LOGO = RAIZ / "assets" / "logo.svg"
-ICONE = RAIZ / "assets" / "icone.svg"
+LOGO = RAIZ / "assets" / "logo.png"    # símbolo + nome, na barra lateral
+ICONE = RAIZ / "assets" / "icone.png"  # só o símbolo: aba, tela inicial e avatar do chat
 RESULTADOS_AVALIACAO = RAIZ / "avaliacao" / "resultados.json"
 AVATAR_USUARIO = "🍿"
 
@@ -118,8 +118,8 @@ ESTILO = """
 
 
 # --------------------------------------------------------------------------- utilidades
-def svg_em_base64(caminho):
-    return "data:image/svg+xml;base64," + base64.b64encode(caminho.read_bytes()).decode()
+def imagem_em_base64(caminho):
+    return "data:image/png;base64," + base64.b64encode(caminho.read_bytes()).decode()
 
 
 def html(trecho):
@@ -267,7 +267,7 @@ def escolher_sugestao(pergunta):
 
 def tela_inicial():
     st.html(ESTILO_TELA_INICIAL)
-    html(f"<div class='hero'><img src='{svg_em_base64(ICONE)}' alt=''>"
+    html(f"<div class='hero'><img src='{imagem_em_base64(ICONE)}' alt=''>"
          "<h1>O que vamos <em>assistir</em> hoje?</h1>"
          "<p>Pergunte sobre filmes, diretores e atores, ou peça uma recomendação. "
          "Cada resposta mostra o caminho no grafo de conhecimento que a sustenta.</p></div>")
