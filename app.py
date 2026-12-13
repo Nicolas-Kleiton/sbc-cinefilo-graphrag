@@ -62,7 +62,10 @@ ESTILO = """
 .st-key-sugestoes button:hover {border-color: #E8A33D; background: #1D1D27; transform: translateY(-2px);}
 .st-key-sugestoes button p {font-size: .95rem; line-height: 1.45; text-align: left;}
 .st-key-sugestoes button strong {color: #E8A33D; font-size: .76rem; letter-spacing: .07em;
-    text-transform: uppercase;}
+    text-transform: uppercase; display: block; margin-bottom: .35rem;}
+/* o Streamlit corta o texto dos botões numa linha só; nos cartões, a pergunta aparece inteira */
+.st-key-sugestoes button * {white-space: normal !important; overflow: visible !important;
+    text-overflow: clip !important; max-width: 100%;}
 
 /* etiquetas */
 .chips {margin: .15rem 0 .5rem;}
@@ -96,6 +99,11 @@ ESTILO = """
 .numeros b {display: block; font-size: 1.15rem; color: #ECEAE4;}
 .numeros span {color: #8F8C9B; font-size: .74rem; letter-spacing: .05em; text-transform: uppercase;}
 .rodape {color: #6F6C7B; font-size: .78rem; line-height: 1.55;}
+/* barra lateral sem rolagem: espaços menores e sem a barra de rolagem */
+[data-testid="stSidebarContent"] {scrollbar-width: none;}
+[data-testid="stSidebarContent"]::-webkit-scrollbar {display: none;}
+[data-testid="stSidebarUserContent"] {padding-bottom: 1rem !important;}
+[data-testid="stSidebar"] hr {margin: .6rem 0 !important;}
 
 /* respostas */
 .rotulo-resposta {font-size: .74rem; letter-spacing: .08em; text-transform: uppercase; color: #8F8C9B;
@@ -236,12 +244,29 @@ with st.sidebar:
 
 
 # --------------------------------------------------------------------------- página: conversar
+# Só na tela inicial: tudo mais compacto, para caber sem rolagem. Com a primeira resposta,
+# este estilo some e a página volta a rolar normalmente.
+ESTILO_TELA_INICIAL = """
+<style>
+.block-container {padding-top: 4.5rem !important; padding-bottom: 1.5rem !important;}  /* o menu do topo fica por cima */
+.hero {margin: .4rem auto 1.3rem;}
+.hero img {width: 64px; height: 64px; margin-bottom: .6rem;}
+.hero h1 {font-size: 2.4rem; margin-bottom: .5rem;}
+.st-key-sugestoes button {min-height: 96px;}
+[data-testid="stMain"], [data-testid="stAppScrollToBottomContainer"] {scrollbar-width: none;}
+[data-testid="stMain"]::-webkit-scrollbar,
+[data-testid="stAppScrollToBottomContainer"]::-webkit-scrollbar {display: none;}
+</style>
+"""
+
+
 def escolher_sugestao(pergunta):
     # Só escreve a pergunta na caixa do chat: a pessoa pode editar antes de enviar
     st.session_state.pergunta_sugerida = pergunta
 
 
 def tela_inicial():
+    st.html(ESTILO_TELA_INICIAL)
     html(f"<div class='hero'><img src='{svg_em_base64(ICONE)}' alt=''>"
          "<h1>O que vamos <em>assistir</em> hoje?</h1>"
          "<p>Pergunte sobre filmes, diretores e atores, ou peça uma recomendação. "
