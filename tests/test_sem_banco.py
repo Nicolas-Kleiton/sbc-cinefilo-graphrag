@@ -301,7 +301,7 @@ def test_interface_abre_na_tela_inicial(monkeypatch):
     at = _app()
     at.run()
     assert not at.exception
-    assert any("O que vamos" in m.value for m in at.markdown)
+    assert any("O que você quer" in m.value for m in at.markdown)
     assert len([b for b in at.button if b.key and b.key.startswith("sugestao_")]) == 6
 
 
@@ -347,4 +347,4 @@ def test_sugestao_vai_para_a_caixa_sem_enviar(monkeypatch):
     assert not at.exception
     assert not chamadas  # não perguntou ao Gemini: falta a pessoa enviar
     assert cartao.label.endswith(at.chat_input[0].value)  # a pergunta está escrita na caixa do chat
-    assert any("O que vamos" in m.value for m in at.markdown)  # continua na tela inicial
+    assert any("O que você quer" in m.value for m in at.markdown)  # continua na tela inicial

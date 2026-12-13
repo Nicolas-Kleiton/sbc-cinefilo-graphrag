@@ -268,7 +268,7 @@ def escolher_sugestao(pergunta):
 def tela_inicial():
     st.html(ESTILO_TELA_INICIAL)
     html(f"<div class='hero'><img src='{imagem_em_base64(ICONE)}' alt=''>"
-         "<h1>O que vamos <em>assistir</em> hoje?</h1>"
+         "<h1>O que você quer <em>saber</em> sobre cinema?</h1>"
          "<p>Pergunte sobre filmes, diretores e atores, ou peça uma recomendação. "
          "Cada resposta mostra o caminho no grafo de conhecimento que a sustenta.</p></div>")
     if erro_grafo:
