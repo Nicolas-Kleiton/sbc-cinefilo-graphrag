@@ -171,9 +171,11 @@ O grafo não só guarda fatos: ele deriva conhecimento novo.
 - **R3, gênero herdado:** um filme de um subgênero também conta para o gênero acima dele,
   percorrendo `SUBGENERO_DE` na consulta (usado no filtro de gênero da recomendação).
 - **R4, ligação por influência:** dois diretores estão ligados se um influenciou o outro ou se
-  estão a dois passos de `INFLUENCIOU`, em qualquer sentido: uma cadeia (A → B → C) ou uma
-  influência em comum (Kubrick influenciou Nolan e também Cuarón, então Nolan e Cuarón estão
-  ligados). Na base atual, as ligações em dois passos entre diretores são todas do segundo tipo.
+  estão a dois passos de `INFLUENCIOU`, em qualquer sentido: uma cadeia (A → B → C) ou um
+  diretor em comum, que influenciou os dois (Kubrick influenciou Nolan e também Cuarón, então
+  Nolan e Cuarón estão ligados) ou foi influenciado por ambos (Kubrick e Spielberg influenciaram
+  Cuarón). Na base atual não há cadeias: as ligações em dois passos entre diretores passam
+  todas por um diretor em comum, nos dois sentidos.
   A recomendação usa essa regra, e o motivo mostra as arestas no sentido real
   ("influência: Stanley Kubrick influenciou Christopher Nolan e Alfonso Cuarón").
 
