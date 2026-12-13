@@ -189,7 +189,7 @@ O grafo não só guarda fatos: ele deriva conhecimento novo.
 | Relacionamentos | 3.171 |
 
 A seleção de filmes (`dados/selecao_filmes.csv`) amplia os 17 filmes do Mini-Projeto 4 com
-filmografias completas de alguns diretores (Nolan, Villeneuve, Kubrick, Bong Joon-ho, Kleber
+os principais filmes de alguns diretores (Nolan, Villeneuve, Kubrick, Bong Joon-ho, Kleber
 Mendonça Filho), clássicos, animações, ficção científica e **filmes brasileiros**. Os brasileiros
 são menos conhecidos internacionalmente, e é justamente sobre eles que um LLM sozinho mais erra.
 
@@ -267,9 +267,10 @@ docker-compose.yml         Memgraph 3.14 + Memgraph Lab
   recebe o erro para corrigir, mas uma consulta válida e mal formulada ainda pode trazer
   uma resposta incompleta. As ferramentas prontas reduzem esse risco nas perguntas mais comuns.
 - O plano gratuito do Gemini limita as chamadas por minuto e por dia, e cada pergunta usa
-  de 2 a 6 chamadas (uma por consulta ao grafo). Quando a cota diária acaba, o sistema avisa
-  em vez de insistir, e a avaliação (cerca de 40 chamadas) pode ser feita em partes,
-  continuando de onde parou. Por isso a avaliação tem só 10 perguntas.
+  uma chamada por consulta ao grafo e mais uma para a resposta (duas ou três nas perguntas
+  avaliadas). Quando a cota diária acaba, o sistema avisa em vez de insistir, e a avaliação
+  (cerca de 30 chamadas) pode ser feita em partes, continuando de onde parou. Por isso a
+  avaliação tem só 10 perguntas.
 
 ## Licença
 
