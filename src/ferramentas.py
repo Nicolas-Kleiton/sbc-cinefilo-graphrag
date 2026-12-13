@@ -290,8 +290,9 @@ def recomendar(gostei, max_duracao=None, genero=None, ano_min=None, ano_max=None
 
     # Regra 8 (R4, ligação por influência): o diretor do filme de partida e o do candidato
     # estão a até dois passos de INFLUENCIOU, em qualquer sentido. Isso cobre a influência
-    # direta (Kubrick -> Nolan), a cadeia (A -> B -> C) e a influência em comum (Kubrick
-    # influenciou Nolan e também Cuarón). O motivo descreve as arestas reais, com o sentido certo.
+    # direta (Kubrick -> Nolan), a cadeia (A -> B -> C), a fonte em comum (Kubrick influenciou
+    # Nolan e também Cuarón) e o influenciado em comum (Kubrick e Spielberg influenciaram
+    # Cuarón). O motivo descreve as arestas reais, com o sentido certo.
     arestas_entre = {}
     for l in grafo.executar("""
         MATCH (s:Filme)-[:DIRIGIDO_POR]->(d1:Pessoa)-[:INFLUENCIOU *1..2]-(d2:Pessoa)<-[:DIRIGIDO_POR]-(c:Filme)
