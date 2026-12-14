@@ -191,7 +191,8 @@ O grafo não só guarda fatos: ele deriva conhecimento novo.
 A seleção de filmes (`dados/selecao_filmes.csv`) amplia os 17 filmes do Mini-Projeto 4 com
 os principais filmes de alguns diretores (Nolan, Villeneuve, Kubrick, Bong Joon-ho, Kleber
 Mendonça Filho), clássicos, animações, ficção científica e **filmes brasileiros**. Os brasileiros
-são menos conhecidos internacionalmente, e é justamente sobre eles que um LLM sozinho mais erra.
+são menos conhecidos internacionalmente e servem para testar se um LLM sozinho também os conhece
+(na avaliação, ele acertou as perguntas de fato sobre eles).
 
 ### Fontes dos dados
 
@@ -232,6 +233,7 @@ app.py                     interface Streamlit (conversar, explorar, avaliação
 assets/                    logo do Cinéfilo
 .streamlit/config.toml     tema visual da interface
 Cinefilo_GraphRAG.ipynb    notebook da apresentação, com as saídas salvas
+relatorio/relatorio.pdf    relatório final (artigo no formato SBC)
 src/
   coletar_dados.py         coleta no Wikidata e no IMDb → dados/base.json
   carregar.py              carga no Memgraph + regras de inferência + conferência
