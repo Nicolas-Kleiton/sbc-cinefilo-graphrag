@@ -12,7 +12,7 @@ Na demonstração, a mesma pergunta pode ser feita ao mesmo LLM **sem** o grafo,
 
 ## Como rodar
 
-Pré-requisitos: **Python 3.10+** e **Docker Desktop** (para o Memgraph).
+Pré-requisitos: **Python 3.11+** e **Docker Desktop** (para o Memgraph).
 
 ```bash
 # 1. Dependências, num ambiente virtual (evita conflito com outros projetos)
@@ -27,7 +27,7 @@ cp .env.example .env        # no Windows: copy .env.example .env
 # 3. Banco de grafos (Memgraph + Memgraph Lab)
 docker compose up -d
 
-# 4. Carga do grafo (cerca de 10 segundos)
+# 4. Carga do grafo (alguns segundos)
 python src/carregar.py
 
 # 5. Interface
@@ -81,8 +81,8 @@ Outros comandos:
             └──────────────────────────────│ (src/ferramentas.py) │
                                            │ executa no grafo     │
  Resposta em português,                    └──────────┬───────────┘
- com o caminho no grafo                               │ Cypher
- que justifica cada fato                              ▼
+ com os caminhos do grafo                             │ Cypher
+ que a justificam                                     ▼
                                            ┌──────────────────────┐
                                            │ Memgraph (grafo)     │
                                            └──────────────────────┘
@@ -177,7 +177,7 @@ O grafo não só guarda fatos: ele deriva conhecimento novo.
   Cuarón). Na base atual não há cadeias: as ligações em dois passos entre diretores passam
   todas por um diretor em comum, nos dois sentidos.
   A recomendação usa essa regra, e o motivo mostra as arestas no sentido real
-  ("influência: Stanley Kubrick influenciou Christopher Nolan e Alfonso Cuarón").
+  ("influência: Stanley Kubrick influenciou Alfonso Cuarón e Christopher Nolan").
 
 ### A base
 
@@ -257,14 +257,14 @@ docker-compose.yml         Memgraph 3.14 + Memgraph Lab
 
 - A base cobre 116 filmes e, de cada um, os 8 atores mais conhecidos. O que não está na base,
   o sistema diz que não sabe.
-- Os filmes brasileiros quase não têm equipe em comum com os internacionais. Por isso a
-  ferramenta `conexao` às vezes não encontra ligação (por exemplo, entre Cidade de Deus e
-  Interestelar), e as recomendações a partir de um filme brasileiro tendem a trazer outros
-  brasileiros.
+- Nenhuma pessoa da base trabalhou ao mesmo tempo em filmes brasileiros e internacionais. Por
+  isso a ferramenta `conexao` não encontra ligação entre um filme brasileiro e um internacional
+  (por exemplo, entre Cidade de Deus e Interestelar), e as recomendações a partir de um filme
+  brasileiro tendem a trazer outros brasileiros.
 - Os dados do Wikidata são colaborativos e podem ter lacunas (por exemplo, alguns filmes
   brasileiros não têm trilha sonora registrada).
 - As influências do Wikidata são esparsas e às vezes curiosas (atores influenciando atores);
-  por isso as influências entre diretores usadas nas recomendações foram curadas à mão.
+  por isso acrescentamos à mão seis influências entre diretores, cada uma com a evidência.
 - O Text-to-Cypher pode gerar consultas erradas; a trava impede danos ao grafo, e o LLM
   recebe o erro para corrigir, mas uma consulta válida e mal formulada ainda pode trazer
   uma resposta incompleta. As ferramentas prontas reduzem esse risco nas perguntas mais comuns.

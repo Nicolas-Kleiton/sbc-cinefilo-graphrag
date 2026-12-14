@@ -6,7 +6,7 @@ Fluxo (ReAct com uso de ferramentas, como na aula 8):
      uma consulta Cypher que ele mesmo escreve);
   3. o código executa a ferramenta no grafo e devolve o resultado ao LLM;
   4. os passos 2 e 3 se repetem até o LLM ter os fatos de que precisa;
-  5. o LLM redige a resposta usando só esses fatos e citando os caminhos do grafo.
+  5. o LLM redige a resposta, instruído a usar só esses fatos e a citar os caminhos do grafo.
 
 Também há o modo "LLM sozinho", sem acesso ao grafo, usado na comparação.
 """

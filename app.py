@@ -591,7 +591,7 @@ ETAPAS = [
                                       "escrever uma consulta Cypher."),
     ("O grafo responde", "O código executa a consulta no Memgraph e devolve fatos com as arestas "
                          "que os sustentam."),
-    ("Resposta com o caminho", "O Gemini redige usando só esses fatos e cita o caminho: "
+    ("Resposta com o caminho", "O Gemini é instruído a usar só esses fatos e a citar o caminho: "
                                "Filme → dirigido por → Pessoa."),
 ]
 
@@ -621,7 +621,7 @@ def pagina_como_funciona():
                                                  ("relações", total_relacoes)))
                  + "</div>")
         html("<div class='secao'>De onde vieram os dados</div>")
-        st.markdown("- **Wikidata**: títulos, equipe, elenco, gêneros, temas, prêmios e sequências\n"
+        st.markdown("- **Wikidata**: títulos, equipe, elenco, gêneros, temas, prêmios, sequências e influências\n"
                     "- **IMDb**: nota e número de votos\n"
                     "- **Curadoria própria**: influências entre diretores e créditos que faltavam, "
                     "cada um com a evidência")
@@ -637,7 +637,8 @@ def pagina_como_funciona():
         html("<div class='secao'>Recomendação explicável</div>")
         st.markdown("Soma de regras com pesos (mesmo diretor 3,0; mesma série 2,5; mesmo roteirista 2,0; "
                     "mesmo tema 2,0; influência 2,0; mesmo ator 1,5; mesmo compositor 1,0; mesmo gênero "
-                    "1,0). Atributos comuns, como \"Drama\", valem menos. No máximo 2 filmes por diretor.")
+                    "1,0; mesma produtora 0,5). Atributos comuns, como \"Drama\", valem menos. No máximo 2 filmes "
+                    "por diretor.")
         html("<div class='secao'>Equipe</div>")
         st.markdown("Nicolas Kleiton da Silva Melo e Rodrigo Monteiro Fortes de Oliveira  \n"
                     "Projeto Final de Sistemas Baseados em Conhecimento · UFPB")
