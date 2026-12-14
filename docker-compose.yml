@@ -3,6 +3,9 @@
 services:
   memgraph:
     image: memgraph/memgraph:3.14.0
+    # Interrompe qualquer consulta que passe de 10 s, inclusive as de leitura escritas pelo
+    # LLM: a trava de grafo.py impede a escrita, mas não limita o custo de uma consulta.
+    command: ["--query-execution-timeout-sec=10"]
     ports:
       - "7687:7687"
       - "7444:7444"

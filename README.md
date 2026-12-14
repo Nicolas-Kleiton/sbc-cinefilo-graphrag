@@ -134,7 +134,10 @@ As consultas escritas pelo LLM passam por `grafo.validar_somente_leitura` antes 
 - qualquer comando de escrita ou administração (`CREATE`, `MERGE`, `DELETE`, `SET`, `REMOVE`,
   `DROP`, `CALL`, `LOAD CSV`...) é recusado, mesmo escondido no meio da consulta; textos entre
   aspas são ignorados na verificação, para não confundir um título com um comando;
-- apenas uma consulta por vez, e no máximo 50 linhas no resultado.
+- apenas uma consulta por vez, e no máximo 50 linhas no resultado;
+- consultas que passam de 10 segundos são interrompidas pelo próprio Memgraph
+  (`--query-execution-timeout-sec` no `docker-compose.yml`), para que uma leitura muito
+  pesada não trave a resposta.
 
 Se a consulta é recusada ou dá erro, a mensagem volta para o LLM, que corrige e tenta de novo.
 

@@ -21,7 +21,7 @@ DIALETO = os.getenv("GRAFO_DIALETO", "memgraph").lower()  # "memgraph" ou "neo4j
 BANCO = "memgraph" if DIALETO == "memgraph" else "neo4j"
 
 LIMITE_LINHAS = 50      # máximo de linhas devolvidas ao LLM por consulta
-TEMPO_MAXIMO = 10       # segundos
+# O tempo máximo de cada consulta (10 s) é imposto pelo próprio Memgraph: veja docker-compose.yml.
 
 
 def normalizar(texto):
