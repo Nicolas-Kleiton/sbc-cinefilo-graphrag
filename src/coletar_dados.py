@@ -23,7 +23,6 @@ import io
 import json
 import sys
 import time
-import unicodedata
 from collections import defaultdict
 from datetime import date
 from pathlib import Path
@@ -53,12 +52,6 @@ PREMIOS_EXCLUIDOS = ("Television", "Series", "Miniseries", "Podcast", "Technical
 
 
 # --------------------------------------------------------------------------- utilidades
-def normalizar(texto):
-    """Minúsculas e sem acentos: é o campo usado para buscar nomes e títulos."""
-    sem_acento = unicodedata.normalize("NFKD", texto).encode("ascii", "ignore").decode()
-    return " ".join(sem_acento.lower().replace("-", " ").replace(":", " ").split())
-
-
 def sparql(consulta, tentativas=5):
     """Executa uma consulta no Wikidata, esperando e repetindo se o servidor pedir."""
     for i in range(tentativas):
